@@ -85,6 +85,7 @@
               {{ misskey_container_network }}
           register: misskey_network_deletion_result
           changed_when: misskey_container_network in misskey_network_deletion_result.stdout
+          failed_when: misskey_network_deletion_result.rc != 0 and 'not found' not in misskey_network_deletion_result.stderr
 
 - name: Check existence of Misskey local config path
   ansible.builtin.stat:
