@@ -107,6 +107,9 @@
     mode: "0644"
   register: misskey_systemd_service_result
 
+- name: Determine whether Misskey container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Misskey needs a restart
   ansible.builtin.set_fact:
     misskey_restart_necessary: >-
@@ -118,4 +121,5 @@
         or misskey_network_creation_result_ansible_module.changed | default(false)
         or misskey_network_creation_result_command.changed | default(false)
         or misskey_systemd_service_result.changed | default(false)
+        or misskey_container_stale | bool
       }}
